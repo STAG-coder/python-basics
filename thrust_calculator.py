@@ -1,17 +1,27 @@
-motor_count = int(input("Number of motors: "))
-drone_weight = float(input("Drone weight (g): "))
-thrust=[]
+
+def get_positive_number(prompt):
+    while True:
+        try:
+            value = float(input(prompt))
+            if value > 0:
+                return value
+            print("Enter a number greater than 0.")
+        except ValueError:
+            print("That's not a number, try again.")
+motor_count = int(get_positive_number("Number of motors: "))
+drone_weight = get_positive_number("Drone weight (g): ")
+thrusts=[]
 for i in range(motor_count):
     value=float(input(f"Enter thrust for motor "+str(i+1)+": "))
-    thrust.append(value)
+    thrusts.append(value)
 
-total_thrust = sum(thrust)
+total_thrust = sum(thrusts)
 ratio = total_thrust / drone_weight
 print("Total thrust:", total_thrust, "g")
-print("Weakest motor:", min(thrust), "g")
-print("Strongest motor:", max(thrust), "g")
+print("Weakest motor:", min(thrusts), "g")
+print("Strongest motor:", max(thrusts), "g")
 
-if max(thrust) > 1.2 * min(thrust):
+if max(thrusts) > 1.2 * min(thrusts):
     print("Warning: motors are unbalanced!")
 print("Thrust-to-weight ratio:", round(ratio, 2))
 
